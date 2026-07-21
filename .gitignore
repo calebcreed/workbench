@@ -1,0 +1,20 @@
+# Project subdirectories (independent git repos)
+linga-control-center-android/
+linga-control-center-iOS/
+linga-control-center-api/
+linga-control-center-tools/
+golden-images/
+
+# Temporary files
+tmp/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.idea/
+.vscode/
+*.swp
+*.swo

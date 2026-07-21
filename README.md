@@ -1,60 +1,93 @@
-# Workbench
+# Linga Workbench
 
-Shared tooling repository for the Linga development team.
+A meta-repository for Claude AI tooling, automation, and shared developer resources used across Linga development projects.
 
 ## Purpose
 
-This repository provides consistent access to development tools, scripts, and configurations that the team uses across projects. Instead of each developer maintaining their own ad-hoc setup, this workbench serves as the single source of truth for team tooling.
+This repository serves as a central hub for:
+- Claude AI agents, commands, and skills
+- Shared automation and tooling configurations
+- Cross-repository orchestration tools
+- Team-wide development standards and scripts
 
-## Contents
+## Repository Structure
 
-| Directory | Description |
-|-----------|-------------|
-| `scripts/` | Utility scripts for common tasks |
-| `configs/` | Shared configuration files |
-| `templates/` | Project templates and boilerplate |
+```
+workbench/
+├── CLAUDE.md               # Claude-specific guidance and configuration
+├── README.md               # This file
+├── .gitignore              # Excludes project subdirectories
+├── scripts/                # Shell and Python helpers
+├── configs/                # Shared configuration files
+├── templates/              # Project templates and boilerplate
+│
+│ # Project subdirectories (cloned separately, not tracked here)
+├── linga-control-center-android/
+├── linga-control-center-iOS/
+├── linga-control-center-api/
+└── ...
+```
+
+## How It Works
+
+1. **This Repository**: Contains Claude-related configuration, tooling, and scripts
+2. **Project Subdirectories**: Each subdirectory hosts a separate git repository with actual application code
+3. **Git Isolation**: Project directories are listed in `.gitignore` to maintain repository independence
 
 ## Getting Started
 
-```bash
-git clone <repo-url>
-cd workbench
+1. Clone this repository:
+   ```bash
+   git clone git@github.com:calebcreed/workbench.git
+   cd workbench
+   ```
 
-# Add to your PATH (optional)
-export PATH="$PATH:$(pwd)/scripts"
-```
+2. Clone individual project repositories into their respective directories:
+   ```bash
+   git clone git@github.com:phase2interactive/linga-control-center-android.git
+   git clone git@github.com:phase2interactive/linga-control-center-iOS.git
+   git clone git@github.com:phase2interactive/linga-control-center-api.git
+   ```
+
+3. Each project repository maintains its own:
+   - Git history and branches
+   - Build and test commands
+   - Dependencies and configurations
+
+## Related Repositories
+
+| Repository | Description |
+|------------|-------------|
+| [linga-control-center-tools](https://github.com/phase2interactive/linga-control-center-tools) | Local mock environment and Unison Charts library |
+| [golden-images](https://gitlab.com/lingaros1/golden-images) | CI and devcontainer base images (Chainguard) |
+| [linga-sample-angular-app](https://github.com/phase2interactive/linga-sample-angular-app) | Sample app for Jenkins/GitHub integrations |
+| [linga-sample-go-app](https://github.com/phase2interactive/linga-sample-go-app) | Sample Go app for Jenkins/GitHub integrations |
+
+## Scripts
+
+Shell utilities in `scripts/` that support development workflows.
+
+*(Add scripts as needed)*
 
 ## Contributing
 
-We welcome contributions from all team members. To add a new tool:
+When adding something new:
 
-1. **Create a feature branch**
-   ```bash
-   git checkout -b add-<tool-name>
-   ```
+1. Put it in the smallest sensible place (`scripts/`, `configs/`, `templates/`, etc.)
+2. Add a short README or comment header explaining what it does
+3. Include setup/run/test instructions where applicable
+4. Prefer reusable, team-friendly defaults over personal one-off configuration
 
-2. **Add your tool** to the appropriate directory:
-   - Scripts go in `scripts/`
-   - Config files go in `configs/`
-   - Templates go in `templates/`
+### Important Notes
 
-3. **Document your addition**
-   - Add a comment header explaining what the tool does
-   - Update this README if adding a new category
-   - Include usage examples
+- **DO NOT** commit application code to this repository
+- Each subdirectory is an independent git repository
+- This repository tracks only Claude tooling and configuration files
+- Project-specific code changes should be made within the appropriate subdirectory
 
-4. **Open a pull request**
-   - Describe what the tool does and why it's useful
-   - Tag relevant reviewers
+## Working with Claude
 
-### Guidelines
-
-- Keep scripts portable (POSIX-compatible when possible)
-- Include error handling and helpful usage messages
-- Test on both macOS and Linux when applicable
-- Avoid hardcoded paths; use environment variables
-
-## Related Resources
-
-- [Golden Images](../golden-images) - CI and devcontainer base images
-- Control Center App Canvas (see PNC Slack channel)
+When using Claude AI with this setup:
+- Claude can access and work across all project repositories
+- The CLAUDE.md file provides context about the repository structure
+- Claude agents and commands defined here can orchestrate work across projects
